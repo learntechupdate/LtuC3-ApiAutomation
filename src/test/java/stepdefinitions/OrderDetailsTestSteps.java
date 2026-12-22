@@ -40,6 +40,7 @@ public class OrderDetailsTestSteps {
         System.out.println("\nActual Status of Order :  " +actualStatus);
         Assert statusAssert = null;
         statusAssert.assertEquals("paid",actualStatus);
+        System.out.println("");
 
 //        System.out.println("resJson=>"+resJson);
 //        System.out.println("prettyPrint=>"+prettyPrint);
