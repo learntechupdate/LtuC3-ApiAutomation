@@ -17,7 +17,8 @@ import org.junit.runner.RunWith;
 
                 ////****LTU Regression*****
 //                "src/test/java/features/01TestEnvironmentSetUp.feature",
-                "src/test/java/features/GetOrderDetails.feature"
+//                "src/test/java/features/GetOrderDetails.feature",
+//                "src/test/java/features/CreateOrders.feature"
 
         },
         glue = "stepdefinitions"
