@@ -1,18 +1,41 @@
 package stepdefinitions;
 
+import api.qaautomationlabs.orders.createOrders.CreateOrdersPayload;
+import io.cucumber.java.Before;
+import io.cucumber.java.Scenario;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import io.restassured.RestAssured;
+import io.restassured.response.Response;
 import io.restassured.specification.RequestSpecification;
 import net.serenitybdd.rest.SerenityRest;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
+import java.io.FileNotFoundException;
 
 public class CreateOrderV2TestSteps {
 
+    Logger logger = LogManager.getLogger(CreateOrderV2TestSteps.class.getName());
      String baseURI;
      RequestSpecification request;
      String endPoint;
-    private String payload;
+     String payload;
+    CreateOrdersPayload createOrdersPayload;
+    Response response;
+
+    /**
+     * @param scenario
+     */
+    @Before
+    public void beforeRun(Scenario scenario) throws FileNotFoundException {
+        /*configurationReader = new ConfigurationReader();
+        currentscenario = scenario;
+        testenv = configurationReader.getTestEnv();
+        environmentMap = BaseClass.setupEnvironment(testenv);*/
+        createOrdersPayload = new CreateOrdersPayload();
+    }
 
     @Given("Create Bulk Orders POST API with required request headers and endpoint")
     public void createBulkOrdersPostApiWithRequiredRequest() {
@@ -38,12 +61,13 @@ public class CreateOrderV2TestSteps {
 
     }
 
-    @When("I Hit Create Bulk Orders POST API with jsonPayload {string} file name")
-    public void iHitCreateBulkOrdersPostApiWith(String jsonPayloadinputFilename) {
+    @When("I Hit Create Bulk Orders POST API with createBulkOrder json payload")
+    public void iHitCreateBulkOrdersPostApiWith() {
 
         String URL = baseURI + endPoint;
+        logger.info("URL -------------------\n" + URL);
 
-        /*logger.info("URL -------------------\n" + URL);
+        /*
 
         logger.info("testJsonFileName : " + fileNameInput);
         payload = activateSubscriberPayload.activateGetRequestPayloadFromJsonFileWithoutUpdate(activationOrSimType, fileNameInput);
@@ -54,8 +78,14 @@ public class CreateOrderV2TestSteps {
         logger.info("response--------\n" + response.asString());*/
 
 
-        payload
 
+        payload = createOrdersPayload.createOrderGetRequestPayloadFromJsonFileWithoutUpdate("bulkOrder");
+
+        System.out.println("payload--------\n" + payload);
+        logger.info("payload--------\n" + payload);
+
+        response = request.body(payload).post(URL);
+        logger.info("response--------\n" + response.asString());
 
     }
 
@@ -67,4 +97,6 @@ public class CreateOrderV2TestSteps {
     public void validateCountIsAndCurrencyIs(String arg0, String arg1) {
 
     }
+
+
 }
